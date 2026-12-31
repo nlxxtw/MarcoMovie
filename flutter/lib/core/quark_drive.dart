@@ -772,7 +772,7 @@ class QuarkDriveClient {
     final uri = Uri.https(_apiHost, path, {
       'pr': 'ucpro',
       'fr': 'pc',
-      'uc_param_str': '',
+      if (path != '/1/clouddrive/file/download') 'uc_param_str': '',
       ...query,
     });
     final request = http.Request(body == null ? 'GET' : 'POST', uri)
