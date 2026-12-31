@@ -132,6 +132,12 @@ class QuarkDriveClient {
         session,
         generation,
         '/1/clouddrive/file/download',
+        query: const {
+          'sys': 'win32',
+          've': '2.5.20',
+          'ut': '',
+          'guid': '',
+        },
         body: {
           'fids': [fid],
         },
@@ -831,6 +837,12 @@ class QuarkDriveClient {
       }
       if (code != 0 || (status != null && status != 200)) {
         final rawMsg = '${value['message'] ?? value['msg'] ?? ''}'.toLowerCase();
+        if (code == 23018) {
+          throw const QuarkDriveException(
+            'client_mismatch',
+            '夸克拒绝了当前客户端标识，请稍后重试或更新客户端',
+          );
+        }
         if (code == 31003 ||
             code == 41016 ||
             rawMsg.contains('capacity') ||

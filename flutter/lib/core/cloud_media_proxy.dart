@@ -36,13 +36,13 @@ class CloudMediaLease {
 
   static const int _maxConcurrentRequests = 24;
   static const int _flushThresholdBytes = 4 * 1024 * 1024;
-  static const int defaultChunkWorkers = 6;
+  static const int defaultChunkWorkers = 32;
   static const int defaultChunkSize = 1024 * 1024;
-  static const int maxBufferedBytes = 24 * 1024 * 1024;
+  static const int maxBufferedBytes = 128 * 1024 * 1024;
 
   static http.Client createDefaultMediaClient() => ResilientHttpClient(
         autoUncompress: false,
-        maxConnectionsPerHost: 12,
+        maxConnectionsPerHost: 48,
         connectionTimeout: const Duration(seconds: 20),
         idleTimeout: const Duration(seconds: 30),
       );
@@ -173,7 +173,7 @@ class CloudMediaLease {
             (client == null || client is ResilientHttpClient
                 ? defaultChunkWorkers
                 : 0))
-        .clamp(0, 6);
+        .clamp(0, 32);
     final resolvedChunkSize = chunkSize.clamp(64 * 1024, 2 * 1024 * 1024);
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0)
       ..autoCompress = false;

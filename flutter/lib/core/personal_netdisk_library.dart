@@ -763,7 +763,14 @@ class PersonalCloudDriveClient {
       final dl = await _ucRequest(
         '/1/clouddrive/file/download',
         cookies: cookies,
-        query: const {'pr': 'UCBrowser', 'fr': 'pc'},
+        query: const {
+          'pr': 'UCBrowser',
+          'fr': 'pc',
+          'sys': 'win32',
+          've': '2.5.20',
+          'ut': '',
+          'guid': '',
+        },
         body: {
           'fids': [fileId],
         },
